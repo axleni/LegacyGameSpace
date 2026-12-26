@@ -5,16 +5,16 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         run: |
           git init
-          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@https://github.com{{ github.repository }}.git"
-          git fetch --depth=1 origin "${{ github.ref_name }}"
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@https://github.com"
+          git fetch --depth=1 origin main
           git checkout FETCH_HEAD
-          
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
